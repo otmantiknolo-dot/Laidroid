@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#090D16">
+
+    <!-- Top Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="#111827"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Laidroid"
+            android:textColor="#10B981"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:layout_marginEnd="10dp" />
+
+        <Button
+            android:id="@+id/tabEditor"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Editor"
+            android:textSize="12sp"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/tabTerminal"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Terminal"
+            android:textSize="12sp"
+            android:layout_marginEnd="4dp" />
+
+        <Button
+            android:id="@+id/tabBrowser"
+            android:layout_width="0dp"
+            android:layout_height="36dp"
+            android:layout_weight="1"
+            android:text="Browser"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- 1. EDITOR VIEW -->
+    <LinearLayout
+        android:id="@+id/viewEditor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="#0F172A"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/fileTabs"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <EditText
+            android:id="@+id/codeEditor"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#090D16"
+            android:textColor="#E2E8F0"
+            android:typeface="monospace"
+            android:textSize="14sp"
+            android:gravity="top|start"
+            android:padding="12dp"
+            android:inputType="textMultiLine|textNoSuggestions"
+            android:scrollbars="vertical" />
+
+        <!-- Quick Symbols Bar -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="38dp"
+            android:background="#1E293B"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/symbolBar"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#111827"
+            android:paddingHorizontal="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/btnRun"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="Run"
+                android:backgroundTint="#10B981"
+                android:textColor="#000000"
+                android:layout_marginEnd="6dp" />
+            <Button
+                android:id="@+id/btnStop"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:text="Stop"
+                android:backgroundTint="#EF4444"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 2. TERMINAL VIEW -->
+    <LinearLayout
+        android:id="@+id/viewTerminal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <ScrollView
+            android:id="@+id/termScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="#05080F"
+            android:padding="10dp">
+            <TextView
+                android:id="@+id/termOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="#34D399"
+                android:typeface="monospace"
+                android:textSize="13sp"
+                android:textIsSelectable="true"
+                android:text="Laidroid 8.0 Terminal — Kteb 'help' aw ay koud Lailang:\n" />
+        </ScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="#111827"
+            android:paddingHorizontal="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <EditText
+                android:id="@+id/termInput"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:hint="lai> kteb hna (aw laipm install hisab)..."
+                android:textColor="#FFFFFF"
+                android:textColorHint="#64748B"
+                android:typeface="monospace"
+                android:textSize="13sp"
+                android:singleLine="true" />
+            <Button
+                android:id="@+id/btnTermSend"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:text="Enter"
+                android:backgroundTint="#06B6D4"
+                android:textColor="#000000" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 3. BROWSER VIEW -->
+    <LinearLayout
+        android:id="@+id/viewBrowser"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="#111827"
+            android:paddingHorizontal="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <EditText
+                android:id="@+id/urlBar"
+                android:layout_width="0dp"
+                android:layout_height="38dp"
+                android:layout_weight="1"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                android:singleLine="true" />
+            <Button
+                android:id="@+id/btnGoUrl"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Go"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <WebView
+            android:id="@+id/webView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/jsConsole"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:background="#0F172A"
+            android:textColor="#FBBF24"
+            android:typeface="monospace"
+            android:textSize="11sp"
+            android:padding="6dp"
+            android:text="JS Console ready...\n" />
+    </LinearLayout>
+</LinearLayout>
