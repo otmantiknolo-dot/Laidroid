@@ -177,7 +177,12 @@ class MainActivity : AppCompatActivity() {
         showTab(1)
         appendTerm("\n$ lailang $currentFile\n")
         thread {
-            val out = LailangEngine.runCode(code, projectDir.absolutePath)
+            val out = try {
+                val r = LailangEngine.runCode(code, projectDir.absolutePath)
+                if (r.isEmpty()) "[Done - no output]\n" else r
+            } catch (t: Throwable) {
+                "[JNI Error] ${t.javaClass.simpleName}: ${t.message}\n"
+            }
             runOnUiThread { appendTerm(out) }
         }
     }
@@ -214,7 +219,12 @@ class MainActivity : AppCompatActivity() {
                 }
             }
             else -> thread {
-                val out = LailangEngine.runCode(cmd + "\n", projectDir.absolutePath)
+                val out = try {
+                    val r = LailangEngine.runCode(cmd + "\n", projectDir.absolutePath)
+                    if (r.isEmpty()) "[Done]\n" else r
+                } catch (t: Throwable) {
+                    "[JNI Error] ${t.javaClass.simpleName}: ${t.message}\n"
+                }
                 runOnUiThread { appendTerm(out) }
             }
         }

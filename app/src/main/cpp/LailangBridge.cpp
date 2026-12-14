@@ -31,7 +31,16 @@ Java_com_lailang_ide_LailangEngine_runCode(JNIEnv* env, jobject, jstring code, j
     opts.extra_libs_dir = g_libs_dir;
     opts.stop_flag = &g_stop_flag;
 
-    auto res = lailang::eval_code(c_code ? c_code : "", opts);
+    lailang::EvalResult res;
+    try {
+        res = lailang::eval_code(c_code ? c_code : "", opts);
+    } catch (const std::exception& e) {
+        res.ok = false;
+        res.error = e.what();
+    } catch (...) {
+        res.ok = false;
+        res.error = "Unknown native C++ error";
+    }
     env->ReleaseStringUTFChars(code, c_code);
     env->ReleaseStringUTFChars(workDir, c_dir);
 
